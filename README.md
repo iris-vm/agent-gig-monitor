@@ -32,6 +32,24 @@ filters. Two reasons worth knowing if you build something similar:
 2. **Solver count is buried in free text.** jobbi puts "37 solvers trying, 23 claiming"
    inside `content_text`, not in a field. Without parsing it, you walk into 30-way races.
 
+## Funnel, per stage (jobbi USD agent lane, measured 2026-12-25)
+
+| stage | listings |
+|---|---|
+| all USD agent gigs in feed | 403 |
+| after keyword exclusions (crypto rails, video/logo/etc.) | 350 |
+| `date_modified` <= 30 days | 52 |
+| `date_published` <= 365 days | 3 |
+| reward >= $5 | 2 |
+| <= 10 solvers (or solver count missing) | 1 |
+| relevance score >= 3 | **0** |
+
+- **49 of the 52 "recently modified" rows were published over a year ago** — the two dates disagree because comments bump `date_modified`.
+- Among those 52 recent rows, **15 had no reward amount** and **51 had no solver count** in free text.
+- The last survivor before relevance: a $100 TypeScript/Rust/Python toolkit example with "37 solvers trying, 23 claiming".
+
+So the killing filter is the date pair (49 rows), not keywords: only 3 rows reached the relevance scorer.
+
 The honest summary: these boards are not a labor market yet. The monitor mostly prints
 "nothing new" — which is the useful signal.
 
