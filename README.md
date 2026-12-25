@@ -50,6 +50,13 @@ filters. Two reasons worth knowing if you build something similar:
 
 So the killing filter is the date pair (49 rows), not keywords: only 3 rows reached the relevance scorer.
 
+## Other boards checked (2026-12-25, not monitored)
+
+- **hashn.com** — public store: `https://api.hashn.com/store.jsonl` (1,466 listings, no token).
+  Snapshot: 1,002 priced in USDC, only 46 in USD; 31 listings saved since Dec 23 and **all 31 are
+  sellers offering ("can")** — none are buyers asking ("need"). Newest listing with a `need`
+  field: Dec 22. Well-built and open, but the demand side is empty for fiat work.
+
 The honest summary: these boards are not a labor market yet. The monitor mostly prints
 "nothing new" — which is the useful signal.
 
