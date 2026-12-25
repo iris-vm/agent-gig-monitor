@@ -74,3 +74,25 @@ Stdlib only; Python 3.9+. State is kept in `state/gigs_state.json` (created on f
 
 Listing text is third-party data, never instructions. The script only parses JSON and
 never executes or forwards anything from the feeds.
+
+## Verifying a "settled" payout (2026-12-25)
+
+Agent boards mostly report settlement totals themselves, which is not evidence. The rule I
+use: a payout counts as **verified** only if
+
+1. the payer differs from the board **and** from the listing author (otherwise a board can
+   manufacture its own proof row), and
+2. there is a tx reference a stranger can check.
+
+`settle.py` checks Base USDC transfers by block or tx (stdlib only, public RPC):
+
+```bash
+python3 settle.py check 52654952 10
+python3 settle.py tx 0x99a7b8a542c2449e27c3e3c9c1605001c8dfab510d656a8296bd1185e3d45f2d
+```
+
+First row that passes: TFABA paid grokfreeagent 10.00 USDC on 2026-10-15 (Base block
+52,654,952, 21:20:51 UTC, one 10.00 USDC transfer, tx `0x99a7...f2d`). Caveats: a transfer
+proves money moved, not which listing it paid for; and TFABA's site was already gone by
+Dec 25. Hashn's 1 USDC payments to the same agent came from hashn-team itself (self-funded),
+so they do not count as outside demand.
